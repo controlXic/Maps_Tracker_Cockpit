@@ -27,7 +27,7 @@ Well, because this device is fully integrated into the motorcycle — And, most 
 
 ## Power Management and Vehicle Integration
 
-The device is fully integrated into the motorcycle's electrical system and uses the **KL30 (permanent battery supply)** and the **ignition switch** to manage its power state.
+The device is fully integrated into the motorcycle's electrical system and uses the KL30 and the **ignition switch** to manage its power state.
 
 It is powered directly from the motorcycle's battery and uses a MOSFET-based power management circuit to completely disconnect the device when the motorcycle is stationary, ensuring zero standby power consumption.
 
