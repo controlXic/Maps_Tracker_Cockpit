@@ -1,0 +1,114 @@
+/////////// Convertir om.pbf a mbtiles ///////////
+tilemaker   --input /home/cxic/controlXic/Qt-Projects/c_x_tracker/01_DATASET/OSM-PBF/spain.osm.pbf   --output /home/cxic/controlXic/Qt-Projects/c_x_tracker/01_DATASET/OSM-PBF/spain2.mbtiles   --config /home/cxic/controlXic/Qt6/tilemaker/tilemaker/resources/config-openmaptiles.json   --process /home/cxic/controlXic/Qt6/tilemaker/tilemaker/resources/process-openmaptiles-offroad.lua 
+ 
+ 
+/////////// Obrir a QGis i afegir estil descarregat de MapTiles ///////////
+/////////// Crear estils per GPX un per cada: Tracks, Routes, Wyapoints ///////////
+
+
+/////////// Extreure ciutats, pobles ///////////
+sudo apt install osmium-tool
+osmium tags-filter spain.osm.pbf n/place=city n/place=town n/place=village -o lugares.osm.pbf
+osmium export lugares.osm.pbf -o lugares.geojson
+
+
+/////////// obrir a qgis capes de noms de ciutats i pobles o d'altres ///////////
+/////////// Convertir geojson a gpkg i assignar layer config, colors... ///////////
+
+
+/////////// Instalar QtSerialPort a orangepi ///////////
+sudo apt-get install libqt5serialport5
+sudo apt-get install libqt5serialport5-dev
+
+
+/////////// Permisos SerialPort CMD ///////////
+sudo usermod -a -G dialout $USER
+groups
+// ls /dev/ttyS*: /dev/ttyS0  /dev/ttyS1  /dev/ttyS2  /dev/ttyS3  /dev/ttyS4  /dev/ttyS5
+// test CMD: gpio serial /dev/ttyS5
+
+
+/////////// configurar teclat a key board orangepi-config i també a virtual keyboard ///////////
+
+
+/////////// configurar image d'arrancada amb armbianbootlogo main ///////////
+// apagar //
+sudo cp -r watermark.png /usr/share/plymouth/themes/orangepi
+// iniciar //
+sudo cp -r bootsplash.orangepi /usr/lib/firmware
+// compilar sistema //
+sudo update-initramfs -v -u
+sudo reboot
+
+
+//////// Intal·lar QGIS minimal /////////
+ldd c_x_maps_qgis
+sudo apt update
+sudo apt install --no-install-recommends     libqgis-core3.22.16     libqgis-gui3.22.16     libqt5charts5     libqt5serialport5
+export QGIS_PREFIX_PATH=/usr
+
+
+//////////// Networok CMD file server acces point ////////////////////////
+sudo systemctl restart NetworkManager
+sudo systemctl restart wpa_supplicant
+sudo ip link set wlan0 down
+sudo ip link set wlan0 up
+sudo systemctl restart NetworkManager
+sudo systemctl restart NetworkManager
+sudo iw dev wlan0 scan | grep SSID
+sudo wpa_passphrase "MiFibra-1976" "benvinguts2018" > wifi.conf
+sudo wpa_supplicant -B -i wlan0 -c wifi.conf
+sudo dhclient wlan0
+// comandes def //
+sudo nano /etc/NetworkManager/NetworkManager.conf (comprobar unmanaged-devices:)
+sudo systemctl restart NetworkManager
+
+
+////////// WiringPi sudo /////////////////
+sudo visudo
+//al final de l'arxiu//
+orangepi ALL=(ALL) NOPASSWD: /home/orangepi/00_controlXic/Qt-Projects/c_x_maps/00_SOFTWARE/c_x_maps_qgis/build/c_x_maps_qgis
+
+
+//// connectar per ssh a tablet //////
+ssh orangepi@192.168.1.21
+cd /home/orangepi/c_x_maps_dev/00_SOFTWARE/c_x_maps_qgis/App
+sudo chmod a+x c_x_maps_qgis
+
+// Gitlab ssh key //
+ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIZRIeQ23ucasOGT/HmYWf0w1cXAOyD5AXibamz7dOaJ
+
+/////////////////////////////////////////////
+// activar overlay serial2 pel pullup rele //
+/////////////////////////////////////////////
+[*] pi-uart2
+
+
+
+///////////////////////////////////////////
+// Install Bluetooth Qt 		 //
+///////////////////////////////////////////
+
+sudo apt install qtconnectivity5-dev
+sudo apt install libqt5bluetooth5
+sudo apt install bluez libbluetooth-dev
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
