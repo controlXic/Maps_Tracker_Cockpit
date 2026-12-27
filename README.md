@@ -71,7 +71,7 @@ The software is developed using **Qt** and **QGIS libraries**, providing the map
 ## Images
 
 Device    
-<img src="docs/dev-bike.png" alt="System Architecture" width="400">   
+<img src="docs/dev-bike2.png" alt="System Architecture" width="400">   
     
 App Tabs and GPX SERVER web   
 <img src="docs/tabs.png" alt="System Architecture" width="800">  
